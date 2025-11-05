@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📊 Real-Time Binance Order Book Visualizer
 
-## Getting Started
+A high-performance, real-time **BTC/USDT Order Book and Recent Trades Visualizer**, built using **Next.js **, **TypeScript**, and **Tailwind CSS**.  
+This project connects directly to the **Binance WebSocket API** to stream live market data and render an efficient, responsive, and visually clear trading interface.
 
-First, run the development server:
+---
+
+## ⚙️ Features
+
+✅ **Live WebSocket Integration**
+- Streams *real-time* order book (depth) and trade updates from Binance API.  
+- Automatically parses and updates bid/ask data with minimal lag.  
+
+✅ **Efficient State Management**
+- Uses optimized React hooks and memoization for non-blocking UI updates.  
+- Bids and Asks update independently to avoid unnecessary re-renders.  
+
+✅ **Order Book**
+- Displays live **bids** (green) and **asks** (red) side-by-side.  
+- Includes **Spread** calculation (difference between lowest ask and highest bid).  
+- Depth visualization: proportional highlight bars show liquidity per price level.  
+
+✅ **Recent Trades**
+- Shows the 50 most recent trades in real time.  
+- Trades scroll automatically with smooth updates.  
+- Color-coded for quick buy/sell identification.
+
+✅ **Responsive UI**
+- Binance-style clean layout.
+- Works seamlessly on desktops and large screens.
+
+---
+
+## 🧰 Tech Stack
+
+| Category | Technology |
+|-----------|-------------|
+| Framework | **Next.js** |
+| Language | **TypeScript** |
+| Styling | **Tailwind CSS** |
+| Data Source | **Binance WebSocket API** |
+| Deployment | **Vercel** |
+
+---
+
+## 🪄 Design Choices & Trade-offs
+
+- **Next.js with TypeScript** was chosen for scalability and clarity in type safety.  
+- **Tailwind CSS** was used for rapid, consistent, and responsive UI design.  
+- **WebSocket hooks** directly handle streaming instead of third-party libraries for more control.  
+- **React state management (useReducer)** was used instead of Zustand — since only two data streams (depth + trades) needed handling, keeping dependencies light.  
+- **Memoization and partial updates** prevent heavy recomputation of the entire order book.
+
+---
+
+
+
+## 🚀 Installation & Running Locally
 
 ```bash
+# 1️⃣ Clone the repository
+git clone https://github.com/your-username/realtime-orderbook.git
+cd realtime-orderbook
+
+# 2️⃣ Install dependencies
+npm install
+
+# 3️⃣ Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+Then open http://localhost:3000 in your browser.
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🌐 Live Demo
+Hosted On Vercel: 
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🧑‍💻 Author
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Himanshu Gupta
+Built with ❤️ using Next.js and Tailwind CSS
